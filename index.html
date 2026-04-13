@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body> 
+  <div class="container">
+    <div class="header">
+  <img src="logo.png" alt="Logo Sekolah" class="logo">
+  <div class="school-text">
+    <h2>SMA NEGERI 2 CIKARANG UTARA</h2>
+    <p class="sub-title">Pengumuman Kelulusan Siswa</p>
+  </div>
+</div>
+  <input type="text" id="nisn" placeholder="Masukkan NISN" inputmode="numeric" pattern="[0-9]*" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+  <button id="tombol" onclick="cekKelulusan()">Cek Kelulusan</button>
+  <div id="hasil" class="card hidden"></div>
+</div>
+
+
+  <script src="script.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>  

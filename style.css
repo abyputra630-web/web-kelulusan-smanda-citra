@@ -1,0 +1,637 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Container utama */
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  color: white;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 60px;
+}
+
+.school-text h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sub-title {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Card hasil */
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  animation: slideUp 0.4s ease-in-out;
+}
+
+.card p {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* Status */
+.success-text {
+  color: black;
+  font-weight: bold;
+}
+
+.tidak {
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+.big-text {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.success-text {
+  color: #00ffcc;
+}
+
+.fail-text {
+  color: #ff4d6d;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shake {
+  animation: shakeAnim 0.5s;
+}
+
+@keyframes shakeAnim {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.progress-group {
+  margin: 8px 0;
+  text-align: left;
+}
+
+.progress-label {
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("background.jpg") no-repeat center center/cover;
+  filter: blur(3px);
+  animation: zoomBg 20s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: -1;
+}
+
+@keyframes zoomBg {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .school-text h2 {
+    font-size: 16px;
+  }
+}
+
+.foto-siswa {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px; /* atau 50% kalau mau bulat */
+  display: block;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #dddddd 25%, #eeeeee 50%, #dddddd 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-img {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.skeleton-text {
+  height: 20px;
+  width: 80%;
+  margin: 10px auto;
+}
+
+.skeleton-text.short {
+  width: 50%;
+}
+
+.skeleton-bar {
+  height: 15px;
+  width: 100%;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black;
+  }
+
+  .container > *:not(#hasil) {
+    display: none;
+  }
+
+  #hasil {
+    display: block !important;
+  }
+
+  .card {
+    border: 2px solid black;
+    box-shadow: none;
+    padding: 15px;
+  }
+
+  canvas,
+  .print-btn {
+    display: none;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+  }
+}
+
+@media print {
+
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  #hasil {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+}
+
+@page {
+  size: A4;
+  margin: 5mm;
+}
+
+@media print {
+  canvas {
+    max-width: 300px;
+    max-height: 150px;
+    margin: 10px auto;
+    display: block;
+  }
+}
+
+@media print {
+  .ttd {
+    margin-top: 30px;
+    text-align: right;
+    page-break-inside: avoid;
+  }
+}
+
+@media print {
+  body {
+    color: black !important;
+  }
+
+  .card {
+    color: black !important;
+  }
+
+  .card p,
+  .progress-label {
+    color: black !important;
+  }
+}
+
+@media print {
+
+  .container {
+    background: white !important;
+    backdrop-filter: none !important;
+  }
+
+  .card {
+    background: white !important;
+  }
+
+  * {
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+
+}
+
+@media print {
+  .foto {
+    width: 140px !important;
+    height: 140px !important;
+  }
+}
+
+.success-text {
+  color: black !important;
+  font-weight: bold;
+}
+
+@media print {
+
+  /* SELAMAT jadi hitam */
+  .success-text {
+    color: black !important;
+  }
+
+  /* Status LULUS jadi tebal */
+  .lulus {
+    font-weight: bold !important;
+    color: black !important; /* optional biar konsisten */
+  }
+
+}
+
+@media print {
+
+  .container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+  }
+
+}
+
+@media print {
+  .card.print-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .full {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .card.print-area {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: span 1;
+  }
+}
+
+/* ===== FINAL LAYOUT FIX ===== */
+.card.print-area {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.left {
+  max-width: 600px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  justify-content: flex-start;
+  border-left: 1px solid rgba(255,255,255,0.1);
+  padding-left: 20px;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+/* Foto */
+.foto-siswa {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Chart */
+.right canvas {
+  width: 100% !important;
+  max-width: 420px;
+}
+
+@media (max-width: 768px) {
+  .card.print-area {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: span 1;
+  }
+
+  .left {
+    max-width: 100%;
+  }
+
+  .right {
+    align-items: center;
+  }
+}
+
+.big-avg {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.left h3 {
+  margin-top: 10px;
+}
+
+.section {
+  margin-top: 15px;
+}
+
+.right canvas {
+  margin-top: 10px;
+}
+
+.card {
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+@media print {
+  .card.print-area {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+@media print {
+  .card {
+    padding: 15px !important;
+  }
+
+  .foto-siswa {
+    max-width: 120px !important;
+  }
+
+  .right canvas {
+    max-width: 250px !important;
+  }
+
+  .big-text {
+    font-size: 18px !important;
+  }
+
+  .progress-group {
+    margin: 4px 0 !important;
+  }
+}
+
+@media print {
+  .foto-siswa {
+    width: 200px !important;
+    height: 260px !important;
+    object-fit: cover !important;
+    border-radius: 12px;
+    display: block;
+    margin: 10px auto;
+  }
+}
+
+@media print {
+  .right {
+    align-items: center !important;
+  }
+}
+
+@media print {
+  .right {
+    width: 100%;
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media print {
+  .foto-siswa {
+    aspect-ratio: auto !important; /* MATIIN rasio */
+    width: 220px !important;
+    height: auto !important; /* biar natural */
+    max-width: none !important;
+    object-fit: cover;
+    display: block;
+    margin: 10px auto;
+  }
+}
+
+@media print {
+  .card.print-area {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .ttd {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-top: 20px;
+  }
+
+  body {
+    zoom: 0.9; /* kecilin dikit biar muat 1 halaman */
+  }
+}
+
+.container {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.big-text,
+.success-text,
+.lulus,
+.big-avg,
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+.nama-siswa {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.progress-label {
+  font-weight: 600;
+  color: #fff;
+}
